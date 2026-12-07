@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --obsidian-bg: #050E08;
+    --forest-dark: #123D2A;
+    --green-deep: #1B5E3B;
+    --leaf-fresh: #70C66B;
+    --green-light: #B7E4A8;
+    --mint-soft: #F1F8F0;
+    --text-muted: #9AB3A1;
+  }
+
+  html, body {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #F3FAF4;
+    background-color: #050E08;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes scanBeam {
+  0% {
+    top: 4%;
+    opacity: 0.3;
+  }
+  50% {
+    top: 92%;
+    opacity: 0.95;
+  }
+  100% {
+    top: 4%;
+    opacity: 0.3;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 800;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeArea {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.2s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-draw-line {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: drawLine 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-area {
+  opacity: 0;
+  animation: fadeArea 1.1s ease-out 0.35s forwards;
+}
+
+.animate-radar-sweep {
+  animation: radarSweep 7s linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmerSlide 3s ease-in-out infinite;
+}
+
+.bg-greenspire-gradient {
+  background: linear-gradient(135deg, #0D2D1E 0%, #123D2A 52%, #1B5E3B 100%);
+}
+
+.bg-leaf-gradient {
+  background: linear-gradient(135deg, #1B5E3B 0%, #70C66B 100%);
+}
+
+/* Obsidian-Emerald Translucent Glass Card */
+.glass-card {
+  background: linear-gradient(155deg, rgba(18, 48, 30, 0.72) 0%, rgba(7, 20, 12, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(183, 228, 168, 0.14);
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.75);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(112, 198, 107, 0.42);
+  box-shadow: 0 24px 52px -16px rgba(112, 198, 107, 0.14);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
